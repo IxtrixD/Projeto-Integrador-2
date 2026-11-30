@@ -1,6 +1,31 @@
 const appointmentList = document.querySelector('#appointmentList');
 const appointmentFeedback = document.querySelector('#appointmentFeedback');
 
+async function loadProfileSummary() {
+    const nameElement = document.querySelector('#profile-title');
+    const emailElement = document.querySelector('.profile-meta');
+    if (!nameElement) return;
+
+    try {
+        const response = await fetch('/api/perfil');
+        if (!response.ok) return;
+        const profile = await response.json();
+        const name = profile.nomeCompleto || 'Paciente';
+        nameElement.textContent = name;
+        if (emailElement) {
+            emailElement.innerHTML = '<i class="bx bx-envelope"></i> ' + (profile.username || 'Não informado');
+        }
+        localStorage.setItem('unitodonto-profile', JSON.stringify(profile));
+    } catch {
+        const cached = JSON.parse(localStorage.getItem('unitodonto-profile') || 'null');
+        if (!cached) return;
+        nameElement.textContent = cached.nomeCompleto || 'Paciente';
+        if (emailElement) emailElement.innerHTML = '<i class="bx bx-envelope"></i> ' + (cached.username || 'Não informado');
+    }
+}
+
+loadProfileSummary();
+
 function renderAppointments(consultations) {
     const appointments = consultations.filter((consultation) => consultation.agendada);
     appointmentList.replaceChildren();

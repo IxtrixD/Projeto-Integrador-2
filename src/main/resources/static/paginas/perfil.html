@@ -33,7 +33,7 @@
                 <h2>Nome Paciente</h2>
                 <p class="identity-role">Paciente UnitOdonto</p>
                 <span class="active-badge"><i class="bx bxs-check-circle"></i> Cadastro ativo</span>
-                <a class="primary-button" href="#dados-pessoais"><i class="bx bx-edit-alt"></i> Editar perfil</a>
+                <button class="primary-button" id="editProfileButton" type="button"><i class="bx bx-edit-alt"></i> Editar perfil</button>
             </article>
 
             <article class="details-card" id="dados-pessoais">
@@ -63,13 +63,27 @@
                         <dd>Não informado</dd>
                     </div>
                 </dl>
+
+                <form id="profileForm" class="profile-form" hidden>
+                    <div class="profile-fields">
+                        <label>Nome completo<input type="text" name="nomeCompleto" autocomplete="name" required></label>
+                        <label>E-mail<input type="email" name="username" disabled></label>
+                        <label>Telefone<input type="tel" name="telefone" autocomplete="tel"></label>
+                        <label>Data de nascimento<input type="date" name="dataNascimento" autocomplete="bday"></label>
+                    </div>
+                    <p id="profileMessage" role="alert" hidden></p>
+                    <div class="profile-form-actions">
+                        <button class="profile-save" type="submit">Salvar alterações</button>
+                        <button class="profile-cancel" id="cancelProfileEdit" type="button">Cancelar</button>
+                    </div>
+                </form>
             </article>
         </section>
 
         <div class="profile-actions">
-            <a class="logout-button" href="../index.html">
+            <button class="logout-button" id="logoutButton" type="button">
                 <i class="bx bx-log-out"></i> Sair da conta
-            </a>
+            </button>
         </div>
     </main>
     <script src="../JS/perfil.js"></script>

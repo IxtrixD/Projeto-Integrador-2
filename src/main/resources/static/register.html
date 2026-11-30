@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | UnitOdonto</title>
+    <script src="./JS/theme.js"></script>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./CSS/theme.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+</head>
+<body>
+    <main class="container">
+        <p class="brand-mark">✦ UnitOdonto</p>
+        <h1>Criar conta</h1>
+        <p class="login-subtitle">Preencha seus dados para começar.</p>
+
+        <form id="registerForm" class="login-form" action="/registrar" method="POST">
+            <div class="login-container"><input type="text" name="nomeCompleto" placeholder="Nome completo" autocomplete="name" required><i class="bx bxs-user"></i></div>
+            <div class="login-container"><input type="email" name="username" placeholder="E-mail" autocomplete="email" required><i class="bx bxs-envelope"></i></div>
+            <div class="login-container"><input type="tel" name="telefone" placeholder="Telefone" autocomplete="tel"><i class="bx bxs-phone"></i></div>
+            <div class="login-container"><input type="date" name="dataNascimento" autocomplete="bday" aria-label="Data de nascimento"><i class="bx bxs-calendar"></i></div>
+            <div class="login-container"><input type="password" name="password" placeholder="Senha (mín. 8 caracteres)" minlength="8" autocomplete="new-password" required><i class="bx bxs-lock-alt"></i></div>
+            <button type="submit">Criar conta</button>
+        </form>
+        <p id="registerError" role="alert" hidden></p>
+        <div class="register-container"><p>Já tem uma conta? <a href="index.html">Entrar</a></p></div>
+    </main>
+    <script src="./JS/register.js"></script>
+</body>
+</html>
